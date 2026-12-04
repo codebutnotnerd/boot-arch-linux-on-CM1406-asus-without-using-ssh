@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+Fixed:
+
+- `install-usb.sh`: an https download is no longer followed to plain http by a redirect (`--proto-redir =https`), which
+  could skip the http and unsigned-mirror checks. The unsigned-mirror host check is anchored on `archlinuxarm.org`
+  instead of matching the text anywhere in the URL. The saved Wi-Fi network picked from ChromeOS is shown before
+  anything is erased.
+- `scripts/set-cmdline.sh` no longer uses `umount -l`.
+- README: the installer does change the USB-boot firmware flags; login in VT2 is `chronos`, not `root`; typo.
+- Tests: the version check accepts any `X.YY`. `.gitignore` ignores `__pycache__/`.
+
 ## v1.60
 
 Not tested on the CM1406 yet; the automated tests are mocks (niri 26.04 `niri validate` was run for real on the

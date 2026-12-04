@@ -496,7 +496,7 @@ class FirstBoot(Installer):
 class Release(unittest.TestCase):
     def test_version(self):
         version = (ROOT / "VERSION").read_text().strip()
-        self.assertRegex(version, r"^1\.[5-9]\d$")
+        self.assertRegex(version, r"^\d+\.\d{2,}$")
         for name in ("install-hyprland.sh", "install-gpuapp.sh"):
             self.assertIn("(boot-arch-linux-on-CM1406 v%s)" % version, (ROOT / name).read_text())
         self.assertIn("## v1.50", (ROOT / "CHANGELOG.md").read_text())

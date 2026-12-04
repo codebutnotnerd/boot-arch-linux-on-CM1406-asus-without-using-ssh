@@ -59,7 +59,6 @@ WM_ARGS=()
 echo "=== boot-arch-linux-on-CM1406 v$VERSION ==="
 (( DRY_RUN )) && echo "=== DRY RUN: nothing is downloaded, written or changed ==="
 
-# shellcheck source=../scripts/lib-chromeos.sh
 . "$ROOT/scripts/lib-chromeos.sh"
 
 state_get() {
