@@ -1,6 +1,5 @@
 #!/bin/bash
 [[ $EUID -eq 0 ]] || { echo "Run as root:  sudo bash scripts/check-usb.sh" >&2; exit 1; }
-# shellcheck source=lib-chromeos.sh
 . "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib-chromeos.sh"
 KERNEL_GUID="$KERNEL_TYPE_GUID"
 bad=0

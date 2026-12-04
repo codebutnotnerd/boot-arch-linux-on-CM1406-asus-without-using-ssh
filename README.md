@@ -1,7 +1,9 @@
 # Arch Linux ARM on the ASUS Chromebook CM1406
 
 These scripts put Arch Linux ARM on a USB stick and boot it on an ASUS Chromebook CM1406. You do it all from
-the Chromebook. ChromeOS stays on the internal disk, untouched: unplug the stick and ChromeOS boots as before.
+the Chromebook. ChromeOS stays on the internal disk, untouched: unplug the stick and ChromeOS boots as before. The only thing
+changed on the Chromebook is the firmware setting that allows USB boot of developer-signed kernels (`crossystem`);
+it stays on after the install.
 
 Version 1.60. More detail in [docs/REFERENCE.md](docs/REFERENCE.md), history in [CHANGELOG.md](CHANGELOG.md).
 
@@ -34,7 +36,7 @@ under niri and the 4-image Vulkan layer built by `install-gpuapp.sh`. The tests 
 - The Chromebook in Developer Mode
 - A USB stick or USB SSD of 8 GB or more. It will be erased.
 - Wi-Fi (a phone hotspot works)
-- A brain and electricity (optionnal)
+- A brain and electricity (optional)
 
 ## Install
 
@@ -47,7 +49,7 @@ under niri and the 4-image Vulkan layer built by `install-gpuapp.sh`. The tests 
    bsdtar -xf ~/MyFiles/Downloads/"zip name"
    ```
 
-3. Plug in the stick. Go to VT2 Shell (`Ctrl+Alt+Refresh`), log in as `root` and run:
+3. Plug in the stick. Go to VT2 Shell (`Ctrl+Alt+Refresh`), log in as `chronos` and run:
 
    ```sh
    cd /var/tmp/"zip name"

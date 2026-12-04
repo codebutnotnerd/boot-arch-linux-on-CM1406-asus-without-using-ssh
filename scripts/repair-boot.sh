@@ -1,7 +1,6 @@
 #!/bin/bash
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-# shellcheck source=lib-chromeos.sh
 . "$HERE/lib-chromeos.sh"
 VERSION="$(cat "$HERE/../VERSION" 2>/dev/null || echo unknown)"
 

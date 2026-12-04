@@ -31,7 +31,6 @@ PASS_MIN=8
 
 CMDLINE='console= loglevel=7 init=/sbin/init root=PARTUUID=%U/PARTNROFF=1 rootwait rw noinitrd net.ifnames=0 lsm=capability,landlock,yama,bpf cpuidle.governor=teo irqchip.gicv3_pseudo_nmi=1'
 
-# shellcheck source=../scripts/lib-chromeos.sh
 . "$REPO_ROOT/scripts/lib-chromeos.sh"
 
 SAVED_SYSCTL=()
@@ -142,6 +141,8 @@ trap 'echo "[-] Error on line $LINENO (exit $?): $BASH_COMMAND" >&2' ERR
 
 die() { echo "[-] $*" >&2; exit 1; }
 CURL_OPTS=(--fail --location --show-error --connect-timeout 20 --retry 3 --retry-delay 3 --speed-time 45 --speed-limit 2000)
+REDIR=()
+redir_for() { REDIR=(); [[ "$1" == https://* ]] && REDIR=(--proto-redir =https); return 0; }
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -299,9 +300,9 @@ fetch_resumable() {
     rc=0
     if (( before > 0 )); then
       echo "   continuing at $((before / 1048576)) MiB (attempt $try)..."
-      curl "${CURL_OPTS[@]}" -C - "$url" -o "$out" || rc=$?
+      redir_for "$url"; curl "${CURL_OPTS[@]}" ${REDIR[@]+"${REDIR[@]}"} -C - "$url" -o "$out" || rc=$?
     else
-      curl "${CURL_OPTS[@]}" "$url" -o "$out" || rc=$?
+      redir_for "$url"; curl "${CURL_OPTS[@]}" ${REDIR[@]+"${REDIR[@]}"} "$url" -o "$out" || rc=$?
     fi
     (( rc == 0 )) && return 0
     after="$(stat -c %s "$out" 2>/dev/null || echo 0)"
@@ -398,7 +399,8 @@ get_rootfs() {
     tried+="$u "
     echo "== Trying $u ..."
     rm -f "$ARCHIVE.md5.new"
-    if ! curl "${CURL_OPTS[@]}" "${u}.md5" -o "$ARCHIVE.md5.new"; then
+    redir_for "$u"
+    if ! curl "${CURL_OPTS[@]}" ${REDIR[@]+"${REDIR[@]}"} "${u}.md5" -o "$ARCHIVE.md5.new"; then
       rm -f "$ARCHIVE.md5.new"
       echo "   [!] no checksum file at this mirror (or no network); next one."
       continue
@@ -427,7 +429,7 @@ get_rootfs() {
         continue
       fi
     fi
-    curl "${CURL_OPTS[@]}" "${u}.sig" -o "$ARCHIVE.sig" 2>/dev/null || rm -f "$ARCHIVE.sig"
+    curl "${CURL_OPTS[@]}" ${REDIR[@]+"${REDIR[@]}"} "${u}.sig" -o "$ARCHIVE.sig" 2>/dev/null || rm -f "$ARCHIVE.sig"
     state_set ROOTFS_MD5 "$want"
     ARCHIVE_URL="$u"
     ROOTFS_READY=1
@@ -558,7 +560,7 @@ if (( ROOTFS_READY )); then
       die "The rootfs came over plain http and no verifiable GPG signature is available (needs gpg, the .sig file and a keyserver). A .md5 from the same server proves nothing. Download the tarball and its .md5 with the ChromeOS browser over https into /var/tmp and run again, or set ALLOW_INSECURE_HTTP=1 to accept the risk."
     fi
   fi
-  if [[ "$SIG_OK" != 1 && -n "$ARCHIVE_URL" && "$ARCHIVE_URL" != *archlinuxarm.org/* && "$ARCHIVE_URL" != https://github.com/codebutnotnerd/* ]]; then
+  if [[ "$SIG_OK" != 1 && -n "$ARCHIVE_URL" && ! "$ARCHIVE_URL" =~ ^https?://([a-z0-9-]+\.)*archlinuxarm\.org/ && "$ARCHIVE_URL" != https://github.com/codebutnotnerd/* ]]; then
     if [[ "${ALLOW_UNSIGNED_MIRROR:-0}" == 1 ]]; then
       echo "[!] The rootfs comes from $ARCHIVE_URL and its signature could NOT be verified (ALLOW_UNSIGNED_MIRROR=1)." >&2
     else
@@ -587,6 +589,7 @@ if (( ! SKIP_WIFI )); then
     psk="$(shill_field pass)"
     case "$psk" in rot47:*) psk="$(printf '%s' "${psk#rot47:}" | tr '!-~' 'P-~!-O')";; esac
     WIFI_PASS="$psk"
+    [[ -z "$WIFI_SSID" ]] || echo "   Using the first saved network: '$WIFI_SSID' (another one: --wifi-ssid NAME)."
   fi
   if [[ -n "$WIFI_SSID" && -z "$WIFI_PASS" ]] && (( ! DRY_RUN )); then
     if [[ -t 0 ]]; then

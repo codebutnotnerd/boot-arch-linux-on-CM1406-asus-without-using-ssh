@@ -66,7 +66,8 @@ futility vbutil_kernel --verify "$T/kernel.bin" >/dev/null || die "New kernel do
 
 for p in "$DEV"?*; do
   [[ -b "$p" ]] || continue
-  umount "$p" 2>/dev/null || umount -l "$p" 2>/dev/null || true
+  findmnt -rn -S "$p" >/dev/null 2>&1 || continue
+  umount "$p" 2>/dev/null || echo "[!] $p is in use and was not unmounted; only $P1 is written, continuing." >&2
 done
 
 echo "== Writing the kernel to $P1 with: $CMDLINE"

@@ -16,7 +16,6 @@ MAX_ATTEMPTS=3
 FIRSTBOOT_ARGS=""
 FIRSTBOOT_REBOOT=1
 FIRSTBOOT_WM=""
-# shellcheck disable=SC1090
 [[ -r "$CONF" ]] && . "$CONF"
 RETRY="bash ~/install-hyprland.sh --no-autostart"
 [[ "$FIRSTBOOT_WM" != hyprland ]] || RETRY="bash ~/install-hyprland.sh"
