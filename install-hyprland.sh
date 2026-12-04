@@ -19,7 +19,7 @@ on_error() {
 
 usage() {
 cat <<'USAGE_EOF'
-Usage: bash install-hyprland.sh [options]          (boot-arch-linux-on-CM1406 v1.60)
+Usage: bash install-hyprland.sh [options]          (boot-arch-linux-on-CM1406 v1.65)
 
 Installs Hyprland and makes it render on the Mali-G57 GPU with the ChromeOS
 libmali and a small EGL shim, instead of falling back to the CPU.
@@ -1192,7 +1192,7 @@ install_comfort_files() {
     mode=644
     case "$f" in usr/local/bin/*|usr/local/libexec/*) mode=755 ;; esac
     if [[ "$source_dir" == / ]]; then
-      [[ -e "/$f" ]] || warn "Missing /$f (optional, v1.50). Run install-hyprland.sh from the complete v1.60 release tree to get it."
+      [[ -e "/$f" ]] || warn "Missing /$f (optional, v1.50). Run install-hyprland.sh from the complete v1.65 release tree to get it."
     elif [[ ! -f "$source_dir/$f" ]]; then
       warn "Missing $source_dir/$f (optional); skipped."
     elif [[ ! -e "$PREFIX/$f" ]] || ! cmp -s "$source_dir/$f" "$PREFIX/$f"; then
