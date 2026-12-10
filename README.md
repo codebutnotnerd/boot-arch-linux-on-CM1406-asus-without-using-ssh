@@ -49,7 +49,7 @@ Use a device you own. A managed Chromebook may block Developer Mode.
    ls
    ```
 
-3. Plug in the USB stick. Open VT2 with `Ctrl+Alt+Refresh`, log in as `chronos`, then run the installer from the extracted directory:
+3. Plug in the USB stick. Open VT2 with `Ctrl+Alt+Refresh(F2)`, log in as `chronos`, then run the installer from the extracted directory:
 
    ```sh
    cd /var/tmp/<extracted-folder>
