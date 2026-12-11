@@ -1,6 +1,19 @@
 # Changelog
 
-## v1.65 - 2026-12-04
+## v1.70 - 2026-12-11
+
+Fixed:
+
+- LIEF did not install on the first boot (`externally-managed-environment`, then `Failed to resolve 'pypi.org'`,
+  then `No matching distribution found`). `install-hyprland.sh` now waits for `pypi.org` to resolve and applies
+  `tarkin-dns` if it does not, installs the prebuilt wheel with `--user --break-system-packages --only-binary=:all:`,
+  falls back to a virtualenv and then to the `python-lief` package, and prints the pip error instead of hiding it.
+- `tarkin-firstboot` also checks that `pypi.org` resolves before starting the installer.
+- `tarkin-firstboot` waits for the clock to synchronise (a wrong date on a Chromebook without a battery-backed clock
+  breaks HTTPS), waits for a running pacman instead of starting on top of it, and refuses to run twice at once
+  (lock file), which could corrupt the package database.
+
+## v1.70 - 2026-12-04
 
 Fixed:
 

@@ -2,7 +2,7 @@
 
 Install Arch Linux ARM on a USB stick and boot it on the ASUS Chromebook CM1406. The installer runs from ChromeOS; no SSH or second computer is needed.
 
-**Version:** 1.65  
+**Version:** 1.70  
 **Device:** `google,tarkin` / MediaTek MT8189 / Mali-G57
 
 ChromeOS stays on the internal storage. The installer does change the firmware flags that allow USB boot with Developer Mode keys. Those flags remain set after installation. Remove the USB stick to boot ChromeOS.
@@ -40,7 +40,7 @@ Use a device you own. A managed Chromebook may block Developer Mode.
 
 ## Install
 
-1. Download the v1.65 source ZIP from the [GitHub release](https://github.com/codebutnotnerd/boot-arch-linux-on-CM1406-asus-without-using-ssh/releases/tag/v1.65) into ChromeOS Downloads.
+1. Download the v1.70 source ZIP from the [GitHub release](https://github.com/codebutnotnerd/boot-arch-linux-on-CM1406-asus-without-using-ssh/releases/tag/v1.70) into ChromeOS Downloads.
 2. Open crosh with `Ctrl+Alt+T`, enter `shell`, then unpack the ZIP:
 
    ```sh
@@ -49,7 +49,7 @@ Use a device you own. A managed Chromebook may block Developer Mode.
    ls
    ```
 
-3. Plug in the USB stick. Open VT2 with `Ctrl+Alt+Refresh(F2)`, log in as `chronos`, then run the installer from the extracted directory:
+3. Plug in the USB stick. Open VT2 with `Ctrl+Alt+Refresh`, log in as `chronos`, then run the installer from the extracted directory:
 
    ```sh
    cd /var/tmp/<extracted-folder>

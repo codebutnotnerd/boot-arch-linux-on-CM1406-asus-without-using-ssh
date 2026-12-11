@@ -1,4 +1,4 @@
-# Reference (v1.65)
+# Reference (v1.70)
 
 Full details. The short version is in [README.md](../README.md).
 
@@ -451,7 +451,7 @@ limits (Netflix not tested): [FIREFOX-WIDEVINE.md](FIREFOX-WIDEVINE.md).
 
 ### Older sticks
 
-Run `install-hyprland.sh` from the unpacked v1.65 folder (it needs the `rootfs/` next to it), as `alarm`, without
+Run `install-hyprland.sh` from the unpacked v1.70 folder (it needs the `rootfs/` next to it), as `alarm`, without
 `sudo`. On a stick made before v1.40 it installs `tarkin-display`, `display-guard` and the current
 `tarkin-console.service` (old copies kept as `*.before-v150`), and `tarkin-session` becomes the short name for
 `tarkin-display` only once `tarkin-display` is there. When GDM is enabled and no `/etc/tarkin/display-owner` exists
