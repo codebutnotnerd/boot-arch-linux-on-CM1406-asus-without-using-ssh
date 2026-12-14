@@ -88,6 +88,10 @@ sudo bash install.sh --help
 sudo bash install.sh --dry-run
 sudo bash install.sh --wifi-ssid "Network name"
 ```
+### Internal eMMC installation (optional)
+
+To completely replace ChromeOS and migrate a working USB stick installation onto the internal 116.5 GB eMMC (`/dev/mmcblk0`), see [docs/INSTALL-INTERNAL.md](docs/INSTALL-INTERNAL.md).
+- Standalone boot from internal eMMC (`/dev/mmcblk0`) after migrating from USB
 
 ## Desktop controls
 
