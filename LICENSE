@@ -1,37 +1,81 @@
-MIT License
+# Non-Commercial Attribution License (NCAL) v1.0
 
-Copyright (c) 2026 codebutnotnerd
+Copyright (c) 2026 codebutnotnerd  
 Copyright (c) 2026 zoan37 and lenovo-slim3-chromebook-omarchy contributors
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+## 1. Permissions
 
-The above copyright notices and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Permission is granted to any person obtaining a copy of this software and its associated source code to:
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+- Use the software for personal and non-commercial purposes.
+- Study and inspect the source code.
+- Modify, adapt, and create derivative works.
+- Redistribute original or modified copies free of charge, subject to all conditions of this license.
 
-ADDITIONAL NOTICE (not a license condition)
+## 2. Commercial Restrictions
 
-These scripts modify firmware boot settings, partitions and the kernel of a
-Chromebook. Misuse can erase data or make the device unbootable. Use them only
-on a device you own or are allowed to modify, and at your own risk.
+Commercial use is strictly prohibited without prior written permission from the original copyright holder.
 
-Third-party components (Arch Linux ARM, the Linux kernel, cage, foot, seatd,
-wpa_supplicant, ChromeOS vboot tools, firmware blobs, etc.) are not covered by
-this license and remain under their own respective licenses.
+You may not:
 
-scripts/install-vitrum-plus-niri-v10.sh contains widgets adapted from
-MacShell-niri (https://github.com/frithTK/MacShell-niri, MIT, Copyright (c)
-2026 Rickky) and the Open Runde font (https://github.com/lauridskern/open-runde,
-SIL Open Font License 1.1). They keep their own licenses.
+- Sell the original software or modified versions.
+- Charge fees for access to, distribution of, or licensing of this software.
+- Include the software in commercial products or services.
+- Monetize modified or derivative versions of this software.
+- Use this software for commercial purposes without explicit written authorization.
+
+## 3. Mandatory Attribution
+
+Any redistribution of this software, whether original or modified, MUST:
+
+1. Preserve all original copyright notices.
+2. Include a complete and unmodified copy of this LICENSE file.
+3. Clearly credit **codebutnotnerd** as the original project author.
+4. Include a visible attribution section in the project's README.md (or equivalent documentation).
+5. Clearly identify any modifications and their respective authors.
+6. Preserve the attribution of other original contributors.
+
+The attribution section must contain, at minimum:
+
+"This project is based on the original work by codebutnotnerd. The original copyright and project ownership belong to their respective authors. This version contains modifications made by [MODIFIER NAME]."
+
+The original project and its authors must not be misrepresented. Modified versions must not be presented as the original, official project.
+
+## 4. Redistribution Conditions
+
+Redistribution of modified versions is permitted only under this license and its non-commercial restrictions.
+
+No person may remove, obscure, or replace the original copyright notices, license terms, or mandatory attribution requirements.
+
+These requirements apply to redistributed copies and derivative works.
+
+## 5. Third-Party Components
+
+Third-party components are NOT automatically covered by this license.
+
+Arch Linux ARM, the Linux kernel, cage, foot, seatd, wpa_supplicant, ChromeOS vboot tools, firmware blobs, and all other third-party components remain subject to their respective licenses and copyright notices.
+
+Scripts containing adapted components must preserve the licenses and attribution requirements of their original authors.
+
+In particular:
+
+- MacShell-niri: MIT License, Copyright (c) 2026 Rickky.
+- Open Runde font: SIL Open Font License 1.1.
+
+## 6. Disclaimer of Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE.
+
+## 7. License Violations
+
+Any use, redistribution, modification, or commercial exploitation that violates these terms is outside the permissions granted by this license.
+
+The copyright holder reserves all rights not expressly granted under this license.
+
+---
+
+**License:** Non-Commercial Attribution License v1.0  
+**Original Author:** codebutnotnerd  
+**Copyright:** 2026
