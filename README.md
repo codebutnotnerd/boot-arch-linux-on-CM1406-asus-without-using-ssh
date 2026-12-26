@@ -163,4 +163,61 @@ More detail is in [docs/REFERENCE.md](docs/REFERENCE.md). Recovery steps are in 
 
 ## Credits and license
 
-The GPU probes, EGL shim and Vulkan WSI patch are based on [zoan37's Lenovo Slim 3 Chromebook project](https://github.com/zoan37/lenovo-slim3-chromebook-omarchy). The WSI layer is by Arm Limited and contributors. Vitrum Plus includes widgets from [MacShell-niri](https://github.com/frithTK/MacShell-niri) and the [Open Runde font](https://github.com/lauridskern/open-runde). See [LICENSE](LICENSE) for license details.
+### Project credits
+
+The GPU probes, EGL shim and Vulkan WSI patch are based on [zoan37's Lenovo Slim 3 Chromebook project](https://github.com/zoan37/lenovo-slim3-chromebook-omarchy).
+
+The WSI layer is by Arm Limited and contributors.
+
+Vitrum Plus includes widgets from [MacShell-niri](https://github.com/frithTK/MacShell-niri) and the [Open Runde font](https://github.com/lauridskern/open-runde).
+
+### License
+
+Original code authored and owned solely by **codebutnotnerd** is licensed under the **PolyForm Noncommercial License 1.0.0**, together with the additional attribution requirements specified in the `LICENSE` file.
+
+The license permits:
+
+- Personal and other non-commercial use.
+- Studying and inspecting the source code.
+- Modifying and adapting the covered code.
+- Redistributing original or modified versions for non-commercial purposes.
+
+Commercial use is not permitted under this license. This includes selling the software, selling modified versions, paid distribution and commercial monetization without separate permission from the relevant copyright holder.
+
+### Mandatory attribution
+
+Any redistribution of code covered by this license, including modified versions, must:
+
+1. Preserve the original copyright notices.
+2. Include the complete `LICENSE` file.
+3. Credit **codebutnotnerd** as the original author in a visible section of the redistributed project's `README.md`.
+4. Clearly identify modifications and their authors.
+5. Preserve the applicable upstream and third-party copyright and license notices.
+
+The following attribution must be retained:
+
+> This project is based on original work by codebutnotnerd. The original project and its authors must be credited. This version contains modifications made by [MODIFIER NAME].
+
+Required Notice: Copyright (c) 2026 codebutnotnerd
+
+The PolyForm Noncommercial License does not automatically relicense contributions owned by other authors.
+
+### Upstream and third-party licenses
+
+Code originating from [zoan37's Lenovo Slim 3 Chromebook project](https://github.com/zoan37/lenovo-slim3-chromebook-omarchy) retains its applicable upstream license and copyright notices, including the MIT license where applicable.
+
+Other third-party components, including Arch Linux ARM, the Linux kernel, cage, foot, seatd, wpa_supplicant, ChromeOS vboot tools and firmware blobs, remain subject to their respective licenses.
+
+In particular:
+
+- **MacShell-niri:** MIT License, Copyright (c) 2026 Rickky.
+- **Open Runde font:** SIL Open Font License 1.1.
+- **Arm Limited WSI code:** applicable upstream license and notices.
+
+This project contains code under multiple licenses. The PolyForm Noncommercial terms and additional attribution requirements apply only to code that the relevant copyright holder has the right to license under those terms.
+
+Earlier versions distributed under MIT remain subject to the permissions granted with those releases.
+
+See the [`LICENSE`](LICENSE) file for the complete applicable terms.
+
+Official PolyForm license text: https://polyformproject.org/licenses/noncommercial/1.0.0
